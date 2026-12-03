@@ -20,6 +20,8 @@ Edit shared skills only here:
 /home/semyon/dotfiles/skills/<skill-name>/SKILL.md
 ```
 
+Personal skills (anything about Semyon, his machines or uni work) live in the private `~/dotfiles-private/skills/` instead, and its `link.sh` wires them into the same runtime dirs. Never add those to this public repo.
+
 The directory may contain optional supporting files such as `references/`, `scripts/`, `assets/`, `templates/`, `tests/`, and Codex UI metadata at `agents/openai.yaml`. Do not copy those files into runtime directories.
 
 ## Provider exposure
