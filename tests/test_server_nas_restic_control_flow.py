@@ -12,7 +12,7 @@ SCRIPT = Path(os.environ.get("SERVER_NAS_RESTIC", Path(__file__).resolve().paren
 
 
 def source_block(source: str) -> str:
-    start = source.index('if [ "$rc" -eq 3 ]')
+    start = source.index("unreadable=$(grep '^error:'")
     final_line = "  --keep-daily 14 --keep-weekly 8 --keep-monthly 12 --keep-yearly 3"
     end = source.index(final_line, start) + len(final_line)
     return source[start:end]
@@ -24,13 +24,16 @@ class BackupControlFlowTests(unittest.TestCase):
         cls.source = SCRIPT.read_text()
         cls.block = source_block(cls.source)
 
-    def run_block(self, backup_status: int) -> tuple[subprocess.CompletedProcess[str], str]:
+    def run_block(self, backup_status: int, errors: str = "") -> tuple[subprocess.CompletedProcess[str], str]:
         with tempfile.TemporaryDirectory() as temp_dir:
             calls = Path(temp_dir) / "restic-calls"
+            errors_file = Path(temp_dir) / "restic-errors"
+            errors_file.write_text(errors)
             shell = (
                 "set -euo pipefail\n"
                 "restic_stub() { printf '%s\\n' \"$1\" >> \"$CALLS_FILE\"; }\n"
                 f"rc={backup_status}\n"
+                f"errors={errors_file}\n"
                 "RESTIC=restic_stub\nhost=test-host\nTAG=server-home\n"
                 f"{self.block}\n"
             )
@@ -45,10 +48,15 @@ class BackupControlFlowTests(unittest.TestCase):
             return result, calls.read_text() if calls.exists() else ""
 
     def test_partial_backup_fails_without_retention(self) -> None:
-        result, calls = self.run_block(3)
+        result, calls = self.run_block(3, "error: open /srv/x: permission denied\n")
         self.assertEqual(result.returncode, 3)
         self.assertIn("skipping retention", result.stderr)
         self.assertEqual(calls, "")
+
+    def test_only_vanished_files_counts_as_complete(self) -> None:
+        result, calls = self.run_block(3, "error: lstat /srv/db-wal: no such file or directory\n")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(calls, "forget\n")
 
     def test_complete_backup_runs_retention(self) -> None:
         result, calls = self.run_block(0)
