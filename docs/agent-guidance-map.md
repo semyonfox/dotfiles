@@ -7,7 +7,6 @@ Keep repository instructions, shared working agreements, and reusable procedures
 | `AGENTS.md` | Repository layout, installer commands, constraints and verification rules. |
 | `CLAUDE.md` | Loads the repository guide and adds a few Claude-specific notes. |
 | `skills/<name>/SKILL.md` | A reusable procedure with a specific trigger. |
-| `home/.agents/skills/` | Additional shared skill sources deployed by the home package. |
 
 The personal working agreement and private skills live in the private `dotfiles-private` repo.
 

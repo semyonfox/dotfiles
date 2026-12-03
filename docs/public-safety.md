@@ -20,7 +20,7 @@ Safe to track:
 - Example env files with obvious placeholder values
 - Systemd unit templates that call local scripts and contain no secrets
 - Host-specific display, Waybar, Hyprland, and public helper config
-- Claude/Codex agent or skill markdown when it contains reusable instructions only
+- Claude/Codex skill markdown when it contains reusable instructions only
 
 Useful checks:
 

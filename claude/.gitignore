@@ -14,7 +14,9 @@
 .claude/statsig/
 .claude/todos/
 
-# custom agents are personal and live in dotfiles-private
+# the global brief and custom agents are personal and live in dotfiles-private
+.claude/AGENTS.md
+.claude/CLAUDE.md
 .claude/agents/
 
 # Plugin installs/caches are local runtime state.

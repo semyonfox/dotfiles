@@ -1,6 +1,6 @@
 # Codex package
 
-Optional Codex skill links. The global `AGENTS.md` brief lives in the private `dotfiles-private` repo, whose `link.sh` links it to `~/.codex/AGENTS.md`. Shared personal skills live in the canonical `skills/` tree, with host-authored extras under `home/.agents/skills/`, linked into Codex and Claude discovery directories.
+Optional Codex skill links. The global `AGENTS.md` brief lives in the private `dotfiles-private` repo, whose `link.sh` links it to `~/.codex/AGENTS.md`. Shared skills live in the canonical `skills/` tree, linked into Codex and Claude discovery directories.
 
 Deploy manually with:
 

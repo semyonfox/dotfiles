@@ -30,7 +30,7 @@ Provider packages contain symlinks, not second copies of skill contents:
 
 ```text
 /home/semyon/dotfiles/claude/.claude/skills/<skill-name>
-/home/semyon/dotfiles/codex/.agents/skills/<skill-name>  # planned Codex layout
+/home/semyon/dotfiles/codex/.agents/skills/<skill-name>
 ```
 
 After Stow deployment, the intended runtime locations are:
