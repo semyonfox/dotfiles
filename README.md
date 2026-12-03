@@ -47,7 +47,7 @@ stow --version
 
 Additional packages are opt-in. For example, `codex` is not part of a named profile:
 `codex` is intentionally omitted from the default profiles. Deploy it explicitly
-on devices where the same Codex global defaults and custom skills are wanted.
+on devices where the same Codex skills are wanted.
 
 ## Important Layout Rules
 
@@ -55,7 +55,7 @@ on devices where the same Codex global defaults and custom skills are wanted.
 - Machine-specific files go in `server/`, `pc/`, or `laptop/`.
 - `hyprland` deliberately does not own `monitors.conf`, `monitors.json`, `hypridle.conf`, or `userprefs.conf`; host overlays own those.
 - The retired waybar/swaync/rofi shell stack lives on the `legacy-shell-stack` branch; Noctalia owns the shell layer via the `noctalia` package.
-- Claude and Codex config stay separate. This repo tracks Claude guidance under `claude/`; the optional `codex/` package tracks Codex defaults and skills only, with no Codex global Fable routing.
+- `claude/` and the optional `codex/` package only link skills. The global agent brief and the uni note agents live in the private `dotfiles-private` repo.
 
 ## Laptop Noctalia experiment
 

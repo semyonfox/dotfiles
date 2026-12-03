@@ -37,7 +37,7 @@ __pycache__/
 # Claude Code local files (should not be tracked)
 home/.claude/
 
-# Codex local runtime/private files (the codex package tracks source-like files only)
+# Codex local runtime/private files (the codex package tracks skill links only)
 codex/.codex/auth.json
 codex/.codex/config.toml
 codex/.codex/history.jsonl

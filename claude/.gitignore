@@ -14,12 +14,10 @@
 .claude/statsig/
 .claude/todos/
 
-# Track source-like custom agents and their public references only.
-.claude/agents/*
-!.claude/agents/*.md
-!.claude/agents/references/
-!.claude/agents/references/*.md
-.claude/agents/*.log
+# the global brief and custom agents are personal and live in dotfiles-private
+.claude/AGENTS.md
+.claude/CLAUDE.md
+.claude/agents/
 
 # Plugin installs/caches are local runtime state.
 .claude/plugins/*

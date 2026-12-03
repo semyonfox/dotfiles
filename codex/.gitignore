@@ -1,8 +1,9 @@
 # Codex package safety guard.
 #
-# Track source-like global guidance and user skills only. Do not commit local
-# runtime state, auth material, generated artifacts, plugin caches, or private
-# fleet inventory.
+# Track user skill links only. Do not commit the global brief, local runtime
+# state, auth material, generated artefacts, plugin caches or private fleet
+# inventory.
+.codex/AGENTS.md
 .codex/auth.json
 .codex/config.toml
 .codex/history.jsonl
