@@ -1,0 +1,30 @@
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[user]
+	name = Semyon Fox
+	email = 169000301+semyonfox@users.noreply.github.com
+[core]
+	autocrlf = input
+	diffAlgorithm = histogram
+	excludesFile = /home/semyon/.config/git/ignore
+[diff]
+	colorMoved = default
+[rerere]
+	enabled = true
+[branch]
+	sort = -committerdate
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential]
+	helper = /usr/lib/git-core/git-credential-libsecret

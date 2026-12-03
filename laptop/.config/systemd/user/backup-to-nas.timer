@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly attempt at the daily laptop essentials backup to NAS
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

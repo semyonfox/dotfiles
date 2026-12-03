@@ -1,0 +1,70 @@
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Vim
+*.swp
+*.swo
+*.swn
+*.un~
+
+# Emacs
+*~
+\#*
+.\#*
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Backup files (prevent accidental commits of editor backups)
+*.bak
+*.bak-*
+*.bak.*
+*.backup
+*.broken*
+*.old
+
+# Backups created by install.sh
+dotfiles_backup_*
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Claude Code local files (should not be tracked)
+home/.claude/
+
+# Codex local runtime/private files (the codex package tracks source-like files only)
+codex/.codex/auth.json
+codex/.codex/config.toml
+codex/.codex/history.jsonl
+codex/.codex/log/
+codex/.codex/sessions/
+codex/.codex/tasks/
+codex/.codex/plugins/
+codex/.codex/.sandbox-*
+codex/.codex/*.sqlite*
+codex/.codex/*.db
+codex/.codex/memories/
+codex/.codex/generated_images/
+codex/.codex/skills/.system/
+
+# Private local config
+.env
+.env.*
+*.secret
+*.secrets
+*.key
+*.pem
+*.p12
+*.pfx
+id_*
+home/.ssh/
+home/.gnupg/
+home/.cloudflared/
+home/.config/cloudflared/
+!*.env.example
+!.env.example
