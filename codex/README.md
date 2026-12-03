@@ -16,7 +16,7 @@ This creates:
 
 This package intentionally does not belong to the default `server`, `pc`,
 `laptop`, `nas`, or `minimal` profiles. Stow it only on devices where the same
-Codex defaults and custom skills are wanted.
+Codex skills are wanted.
 
 Tracked:
 
@@ -36,6 +36,3 @@ Run a dry-run before deploying. Stop if `~/.agents`, `~/.agents/skills`, or a
 target skill is a real directory or an unmanaged link. Do not use `stow --adopt`
 or force Stow. Resolve ownership on that machine first, then migrate only the
 confirmed shared skills.
-
-Keep Claude and Codex global config split. This package does not install Claude
-Fable routing into Codex globals.

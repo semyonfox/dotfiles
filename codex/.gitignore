@@ -1,6 +1,6 @@
 # Codex package safety guard.
 #
-# Track source-like global guidance and user skills only. Do not commit local
+# Track user skill links only. Do not commit local
 # runtime state, auth material, generated artifacts, plugin caches, or private
 # fleet inventory.
 .codex/auth.json
