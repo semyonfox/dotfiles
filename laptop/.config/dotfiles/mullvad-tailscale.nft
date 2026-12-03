@@ -6,6 +6,11 @@
 #
 # 100.64.0.0/24 is skipped because Mullvad's own DNS servers live there, and
 # 10.0.0.0/24 is the home LAN reached through the server's subnet route.
+#
+# Tailscale runs with --netfilter-mode=nodivert because its own input chain
+# drops 100.64.0.0/10 on every other interface, which ate the replies from
+# Mullvad's DNS. The spoofing guard is redone here with wg0-mullvad allowed,
+# and ufw allows tailscale0 and udp 41641 in place of its accept rules.
 
 destroy table inet mullvad-tailscale
 table inet mullvad-tailscale {
@@ -19,5 +24,7 @@ table inet mullvad-tailscale {
   chain in {
     type filter hook input priority -100; policy accept;
     iifname "tailscale0" ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+    ip saddr 100.115.92.0/23 return
+    ip saddr 100.64.0.0/10 iifname != { "tailscale0", "wg0-mullvad", "lo" } drop
   }
 }
