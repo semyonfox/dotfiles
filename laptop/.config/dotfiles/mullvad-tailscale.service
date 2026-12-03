@@ -2,6 +2,9 @@
 #   sudo install -m 644 ~/.config/dotfiles/mullvad-tailscale.nft /etc/mullvad-tailscale.nft
 #   sudo install -m 644 ~/.config/dotfiles/mullvad-tailscale.service /etc/systemd/system/
 #   sudo systemctl enable --now mullvad-tailscale.service
+#   sudo tailscale set --netfilter-mode=nodivert
+#   sudo ufw allow in on tailscale0
+#   sudo ufw allow 41641/udp
 #
 # Loads a separate nftables table, so it stays out of /etc/nftables.conf and
 # survives Mullvad rebuilding its own tables on connect.

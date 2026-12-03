@@ -1,6 +1,6 @@
 # Codex package
 
-Optional Codex global guidance and Codex-specific skill links. Shared personal skills live in the canonical `skills/` tree, with host-authored extras under `home/.agents/skills/`, linked into Codex and Claude discovery directories.
+Optional Codex skill links. The global `AGENTS.md` brief lives in the private `dotfiles-private` repo, whose `link.sh` links it to `~/.codex/AGENTS.md`. Shared personal skills live in the canonical `skills/` tree, with host-authored extras under `home/.agents/skills/`, linked into Codex and Claude discovery directories.
 
 Deploy manually with:
 
@@ -11,7 +11,6 @@ stow --no-folding codex
 This creates:
 
 ```text
-~/.codex/AGENTS.md -> ~/dotfiles/codex/.codex/AGENTS.md
 ~/.agents/skills/<skill> -> ~/dotfiles/codex/.agents/skills/<skill>
 ```
 
@@ -21,8 +20,6 @@ Codex defaults and custom skills are wanted.
 
 Tracked:
 
-- `~/.codex/AGENTS.md` with public personal agent defaults
-- non-system Codex skills under `~/.codex/skills/`
 - provider symlinks into the canonical `skills/` source tree plus `~/.agents/skills/`
 
 Not tracked:

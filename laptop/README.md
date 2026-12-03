@@ -14,6 +14,7 @@ This package owns host-specific files:
 - `~/.config/noctalia/idle.toml`
 - `~/.config/noctalia/lockscreen-login.toml`
 - `~/.config/dotfiles/fprintd-sleep.service`, a system unit installed once by hand (see the file)
+- `~/.config/dotfiles/mullvad-tailscale.service` and `mullvad-tailscale.nft`, a system unit and nftables table that let Tailscale past the Mullvad firewall, installed once by hand (see the service file)
 - `~/.config/dotfiles/power-mode-write`, the root helper `power-mode.sh` calls through a NOPASSWD sudo rule, installed by hand to `/usr/local/bin` (see the file)
 - `~/.local/bin/cpu-power` and `~/.local/bin/cpu-bench`, set the cpu's sustained power limit and benchmark it
 - `~/.local/bin/zenity`, closes `--progress --auto-close` dialogs on EOF, which zenity 4.2 never does and which left Steam stuck unpacking its runtime

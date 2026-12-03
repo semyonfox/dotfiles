@@ -15,8 +15,8 @@ stow --no-folding home  # deploy one package
 ## layout
 
 - `home/` — shell, Git, tmux, terminal tools, shared user files and agent skills
-- `claude/` — Claude Code global instructions and Claude-specific links
-- `codex/` — Codex global instructions and Codex-specific links
+- `claude/` — Claude Code skill links (the global brief and agents live in the private `dotfiles-private` repo)
+- `codex/` — Codex skill links
 - `lib/common.sh` — installer output, OS detection, WSL detection, and error helpers
 
 Shell configuration is maintained in parallel Bash and Zsh files. Keep equivalent aliases and functions aligned.
