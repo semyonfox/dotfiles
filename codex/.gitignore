@@ -1,7 +1,7 @@
 # Codex package safety guard.
 #
 # Track user skill links only. Do not commit the global brief, local runtime
-# state, auth material, generated artifacts, plugin caches or private fleet
+# state, auth material, generated artefacts, plugin caches or private fleet
 # inventory.
 .codex/AGENTS.md
 .codex/auth.json

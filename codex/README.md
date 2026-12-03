@@ -20,7 +20,7 @@ Codex skills are wanted.
 
 Tracked:
 
-- provider symlinks into the canonical `skills/` source tree plus `~/.agents/skills/`
+- skill symlinks under `codex/.agents/skills/` pointing into the canonical `skills/` tree
 
 Not tracked:
 
