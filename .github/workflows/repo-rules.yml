@@ -1,0 +1,11 @@
+name: repo rules
+on:
+  pull_request:
+  push:
+    branches: [master]
+jobs:
+  repo-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/repo-rules.sh

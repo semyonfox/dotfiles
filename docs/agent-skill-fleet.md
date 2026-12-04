@@ -49,12 +49,6 @@ Portable compatibility information can live in `SKILL.md` frontmatter. That meta
 | Machine-specific skill | `<host>/.agents/skills/<name>/` | Link only from that host's intended runtime package. |
 | Runtime/vendor-managed skill | Leave in the runtime-managed location | Do not migrate into this repo unless ownership and update behaviour are understood. |
 
-## Current shared skills
-
-- `file-pr` — source material is the video passage at 15:04–17:45.
-- `babysit-pr` — source material is the video passage at 10:18–12:24.
-- `ship-changes`, `skill-authoring`, and `visual-evidence` — existing Semyon-owned shared skills; each must retain its own provenance.
-
 ## Manual editing on the PC
 
 Edit the source in the checkout, not the live provider directories:
@@ -82,5 +76,5 @@ Do not bulk-move every installed skill. First classify it as shared-owned, runti
 2. Add a provider allowlist or manifest before automating link creation.
 3. Keep the Codex package under `.agents/skills`; inspect any older runtime tree separately before migrating it.
 4. Keep the Hermes corpus separate. Hermes profiles link only the shared skills they need from `skills/`.
-5. Add a small audit/deploy helper that creates links, refuses to overwrite real directories, validates targets, and runs Stow dry-runs.
+5. Add a small deploy helper that creates links, refuses to overwrite real directories and runs Stow dry-runs. Link targets are already validated by `tests/repo-rules.sh`.
 6. Re-scan all live provider directories before calling the migration complete.
