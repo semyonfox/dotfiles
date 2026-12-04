@@ -1,41 +1,11 @@
 # Dotfiles repository
 
-Personal dotfiles managed with GNU Stow. Each top-level package mirrors `$HOME`; targets include Arch/CachyOS, Ubuntu, Fedora, macOS, and WSL2.
+Personal dotfiles managed with GNU Stow. Each top-level package mirrors `$HOME`. Targets are Arch/CachyOS, Ubuntu, Fedora, macOS and WSL2. Commands and installer behaviour are in `README.md` and `./setup.sh --help`.
 
-## commands
+`tests/repo-rules.sh` (run in CI) checks bash/zsh alias and function parity, installer `set -e`, skill links into `skills/` and LF endings. `tests/setup.sh` covers the installer backup and rollback.
 
-```bash
-./setup.sh --dry-run    # preview the normal deployment
-./setup.sh              # interactive deployment with backup/rollback
-./install-deps.sh       # install OS-detected dependencies
-./install.sh            # full interactive setup
-stow --no-folding home  # deploy one package
-```
-
-## layout
-
-- `home/` — shell, Git, tmux, terminal tools, shared user files and agent skills
-- `claude/` — Claude Code skill links (the global brief and agents live in the private `dotfiles-private` repo)
-- `codex/` — Codex skill links
-- `lib/common.sh` — installer output, OS detection, WSL detection, and error helpers
-
-Shell configuration is maintained in parallel Bash and Zsh files. Keep equivalent aliases and functions aligned.
-
-## constraints
-
-- edit package sources in this repository, never deployed files in `$HOME`
-- preserve unrelated changes in this dirty worktree
-- prefer existing package and installer patterns over new abstractions
-- guard platform-specific behavior and treat WSL2 as a distinct target
-- use UTF-8 and LF; default to 4 spaces, with 2 spaces for shell, JSON, YAML, TOML, and Lua
-- scripts use `set -e` or stricter and reuse `lib/common.sh` where applicable
-- add only tests or checks that prove requested behavior or a demonstrated regression
+- edit package sources in this repository, never the deployed files in `$HOME`
+- the live checkout at `~/dotfiles` is what `~/.claude/skills` and `~/.agents/skills` resolve to, so work on branches in a separate worktree
+- guard platform-specific behaviour and treat WSL2 as its own target
+- the repo is public, follow `docs/public-safety.md` before committing
 - attribution: on
-
-## agent guidance
-
-- inspect the branch/worktree and preserve unrelated changes before editing
-- treat questions, reviews, diagnosis, and planning as read-only unless a change is requested
-- for a requested change, make the smallest sufficient edit, verify it with proportionate checks, and stop at the requested phase
-- do not widen work into unrelated cleanup, migrations, dependencies, configuration, or broad test runs without a demonstrated need
-- use `skill-authoring` when converting repeated failures, corrections, or workflows into reusable agent skills; keep descriptions trigger-first, global guidance compact, and repository operations in project guidance
