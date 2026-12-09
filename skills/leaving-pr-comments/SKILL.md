@@ -14,15 +14,14 @@ note callout:
 
 ```md
 > [!NOTE]
-> 🤖 **<model> responding on behalf of <user>**
+> 🤖 **<model> in <app> responding on behalf of <user>**
 
 Actual comment starts here.
 ```
 
 Use the verified public name of the model that wrote the comment, and the
-user's name or GitHub login.
-
-If the harness does not expose a model name, use the harness name. Do not guess.
+user's name or GitHub login. `<app>` follows the global attribution rule.
+The model is required, never guessed.
 
 Before posting, check the entire comment, including quoted text and
 attachments, for secrets and private details.

@@ -40,8 +40,7 @@ Keep the description under 1000 characters, image links excluded. Leave out
 anything a reviewer can read from the diff: file lists, test inventories,
 step-by-step narration.
 
-Attribution follows the rule in global guidance. Only when the repo has
-`attribution: on`, end the description with the public model name and harness
+Only when the repo has `attribution: on`, end the description with the public model name and harness
 that made the changes, for example `Created with <model> in <harness>.` Include
 subagent models that wrote part of the change. Use the model name the harness
 reports. If model identity is unavailable, name the harness without guessing a

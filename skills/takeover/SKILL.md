@@ -26,9 +26,9 @@ contributors in the PR description and link the original PR when there is one.
 If the work will be squashed, preserve human author and co-author credit in the
 merge commit too, using verified identities rather than guessed emails.
 
-Model trailers and footers follow the attribution rule in global guidance. If
-the repo has not opted in, drop them from imported commit messages and do not
-add your own. Model attribution is never a substitute for contributor credit.
+Unless the repo has `attribution: on`, drop model trailers and footers from
+imported commit messages. Model attribution is never a substitute for
+contributor credit.
 
 Use `modernise` to update the continuation against its intended base and
 current architecture. Rework what is necessary to finish the same goal, not

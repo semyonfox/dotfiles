@@ -18,7 +18,7 @@ Treat a request to commit, push, open a PR, ship, land, finish, or merge as auth
 5. Before the first push, confirm the push remote and the PR's base repo belong to the owner the user means (`git remote -v`). In a fork, `gh pr create` targets the upstream by default, so pass `-R owner/repo`.
 6. Read protection from rulesets as well as classic branch protection: `gh api repos/<owner>/<repo>/rules/branches/<branch>`.
 7. Never skip hooks (`--no-verify`, `HUSKY=0`) without asking. Never delete a branch you did not create. Never print a token (`gh auth token`), and check `gh auth status` only after an auth error.
-8. Review the staged diff and commit intentionally. Follow the attribution rule in global guidance: none unless the repo opts in.
+8. Review the staged diff and commit intentionally.
 
 ## pull request
 
