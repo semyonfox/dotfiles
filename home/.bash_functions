@@ -289,7 +289,7 @@ gaming-check() {
 }
 
 update() {
-    local failed=0 step=0 total=11 disk before_used after_used reboot arg crate
+    local failed=0 step=0 total=10 disk before_used after_used reboot arg crate
     local firmware=0 firmware_staged=0 firmware_rc reboot_after=0
     local -a failed_steps=() skipped=() notes=()
     for arg in "$@"; do
@@ -320,11 +320,6 @@ update() {
     else
         _update_skip AMP
     fi
-
-    # both shells use the same installation-aware provider updater
-    _maint_step $((++step)) "$total" 'AI CLIs'
-    "$HOME/.local/bin/update-ai-clis" || _update_failed 'AI CLIs'
-    hash -r
 
     _maint_step $((++step)) "$total" 'flatpak'
     if command -v flatpak &>/dev/null; then

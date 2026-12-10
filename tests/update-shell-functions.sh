@@ -21,17 +21,12 @@ export HOME="$test_root/home"
 export TRACE="$test_root/trace"
 export TEST_FAIL_STEP=
 
-cat > "$HOME/.local/bin/update-ai-clis" <<'EOF'
-#!/bin/sh
-printf 'ai\n' >> "$TRACE"
-[ "$TEST_FAIL_STEP" != ai ]
-EOF
 cat > "$HOME/.local/bin/update-pipx-venvs" <<'EOF'
 #!/bin/sh
 printf 'pipx-helper\n' >> "$TRACE"
 [ "$TEST_FAIL_STEP" != pipx-helper ]
 EOF
-chmod +x "$HOME/.local/bin/update-ai-clis" "$HOME/.local/bin/update-pipx-venvs"
+chmod +x "$HOME/.local/bin/update-pipx-venvs"
 cat > "$HOME/.local/bin/update-amp" <<'EOF'
 #!/bin/sh
 printf 'amp\n' >> "$TRACE"
@@ -57,7 +52,7 @@ uv() {
     [[ "$TEST_FAIL_STEP" != "uv-$1-${2:-}" ]]
 }
 
-for step in success paru amp ai flatpak rustup pnpm-self-update pnpm-update pipx-helper uv-tool-upgrade; do
+for step in success paru amp flatpak rustup pnpm-self-update pnpm-update pipx-helper uv-tool-upgrade; do
     : > "$TRACE"
     if [[ $step == success ]]; then
         TEST_FAIL_STEP=
