@@ -30,6 +30,18 @@ hl.monitor({
     scale = 1,
 })
 hl.monitor({
+    output = "desc:Dell Inc. DELL G2422HS 6NH6XJ3",
+    mode = "1920x1080@165.00",
+    position = "1600x0",
+    scale = 1,
+})
+hl.monitor({
+    output = "desc:Dell Inc. DELL G2422HS 7WJ6XJ3",
+    mode = "1920x1080@165.00",
+    position = "3520x0",
+    scale = 1,
+})
+hl.monitor({
     output = "eDP-1",
     mode = "1920x1200@60.00",
     position = "0x0",
