@@ -174,6 +174,13 @@ function M.setup()
         sensitivity = -0.5,
     })
 
+    -- the laptop headphone jack fires phantom play-pause presses with nothing touched
+    -- (caught 2026-12-10), so hyprland ignores its button events. jack detection is separate
+    hl.device({
+        name = "sof-hda-dsp-headphone",
+        enabled = false,
+    })
+
     -- Theming
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 20")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'")
