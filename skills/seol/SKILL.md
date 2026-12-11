@@ -1,6 +1,6 @@
 ---
 name: seol
-description: Use when the user asks to publish, host, upload, deploy, or share an HTML file, ZIP, or static site as a temporary public URL.
+description: Use when the user asks to publish, host, upload, deploy, or share a Markdown file, HTML file, ZIP, or static site as a temporary public URL.
 
 metadata:
   harnesses: [claude, codex, opencode, cursor, gemini, hermes]
@@ -11,7 +11,7 @@ metadata:
 Publish only when requested; this is an external side effect.
 
 1. Require `seol` on `PATH`.
-2. Accept one `.html`/`.htm` file, or a directory/ZIP with root `index.html`.
+2. Accept one `.md`/`.markdown` file, one `.html`/`.htm` file, or a directory/ZIP with root `index.html`. Markdown files compile locally to 100% passive, zero-JS dark-mode HTML with compile-time syntax highlighting, pre-rendered Mermaid SVGs, and automatic bundling of local relative images.
 3. For framework source, inspect its scripts/docs; when useful, run its existing production build and upload the static output (`dist/`, `build/`, etc.). Never invent an unknown build command.
 4. Check text for obvious credentials or sensitive data. Stop and warn if found; do not publish it.
 5. Preserve relative assets (`assets/app.js`, not `/assets/app.js`).
@@ -20,6 +20,8 @@ Publish only when requested; this is an external side effect.
 ```bash
 seol publish --quiet PATH
 # Optional: --expires 7d --title "Title"
+# Local Markdown-to-HTML preview without uploading:
+seol render notes.md -o notes.html
 ```
 
 Omit `--expires` for the one-day default unless the user requests another duration. Seven days is the maximum. Publishing needs the configured accountless publisher credential; if unavailable, ask the user to run:
