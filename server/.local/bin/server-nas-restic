@@ -36,6 +36,25 @@ for path in /etc/fstab /etc/hosts /etc/hostname /etc/ssh/sshd_config; do
   fi
 done
 crontab -l > "$stage/system/user-crontab.txt" 2>/dev/null || true
+
+# t3 writes statev2 constantly, so a raw copy of the db and its -wal can be torn.
+# back up a VACUUM INTO copy (one read transaction) under $stage/t3 and skip the live files
+t3_db="$HOME/.t3/userdata/statev2.sqlite"
+t3_exclude=()
+if [[ -f "$t3_db" ]]; then
+  mkdir -p "$stage/t3"
+  if nice -n 19 "$HOME/.local/bin/node" -e '
+    const {DatabaseSync} = require("node:sqlite")
+    const [src, dst] = process.argv.slice(1)
+    new DatabaseSync(src, {readOnly: true}).prepare("VACUUM INTO ?").run(dst)
+    const ok = new DatabaseSync(dst, {readOnly: true}).prepare("pragma quick_check").get().quick_check
+    if (ok !== "ok") throw Error("quick_check: " + ok)' "$t3_db" "$stage/t3/statev2.sqlite"; then
+    t3_exclude=(--exclude="$t3_db" --exclude="$t3_db-wal" --exclude="$t3_db-shm")
+  else
+    echo "t3 statev2 staging failed; backing up the live files instead" >&2
+    rm -rf "$stage/t3"
+  fi
+fi
 {
   echo "# Server recovery inventory"
   echo
@@ -106,6 +125,7 @@ set +e
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/core.uuid" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/onboarding" \
   --exclude="$HOME/server-stacks/data/pi-hole/etc-pihole/logrotate" \
+  "${t3_exclude[@]}" \
   "${existing[@]}" "$stage" 2>"$errors"
 rc=$?
 set -e
