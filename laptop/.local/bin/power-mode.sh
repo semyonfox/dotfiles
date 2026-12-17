@@ -109,8 +109,10 @@ apply_laptop() {
     write_mode "$mode"
 }
 
+# performance keeps the 64 W limit and firmware profile but lets idle cores clock down.
+# the performance governor or EPP held every core near 4.3 GHz at idle
 apply_laptop_performance() {
-    apply_laptop performance performance performance 0 64 performance
+    apply_laptop performance powersave balance_performance 0 64 performance
 }
 
 # balanced follows the power source, AC tuning when plugged in and battery tuning when not
@@ -171,7 +173,12 @@ apply_noctalia_profile() {
     wait_for_power_profile "$requested"
 
     case "$requested" in
-        performance) apply_laptop_extras 0 64 performance ;;
+        performance)
+            # power-profiles-daemon just wrote EPP performance, relax it like apply_laptop_performance
+            set_governor_all powersave
+            set_epp_all balance_performance
+            apply_laptop_extras 0 64 performance
+            ;;
         balanced)
             if ac_online; then
                 apply_laptop_extras 4 28 balanced
