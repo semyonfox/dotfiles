@@ -8,122 +8,62 @@ metadata:
 
 # Full Send
 
-If the user triggered this, they are not watching this thread, and they want
-you to complete the work end to end on your own. Your updates and your final
-message go unread until long after you stop. You own the work from its current
-state to a merged PR.
+Complete the task end to end unattended, from its current state to a merged PR.
+Your updates and final message go unread until long after you stop. Only assume
+this autonomy when the user explicitly says "full send".
 
-If the user did not explicitly request "full send" in some clear way, do not
-assume full autonomy. If they did, everything below applies.
-
-The user grants you permission to:
+## Permissions granted
 
 - Commit, push, and open a PR for this task's branch.
 - Merge the PR once the merge gate passes.
-- Force-push the PR's own branch with `--force-with-lease` after a rebase.
-- Use the test methods that Proof needs, without asking first.
-
-## Testing permission
-
-A "full send" request is the permission. If a project file or other
-instruction says to ask before a test method, or to leave testing to the
-user, this request replaces that rule for this task.
-
-That includes ask-first rules for computer use, browser automation,
-simulators and devices, running the app or a dev server, screenshots, and
-visual checks. Use the method that gives direct proof. List it in the
-report.
-
-Rules about how to test still apply. Follow rules that name the correct
-command, fixture, or check. This permission only removes the ask-first or
-leave-it-to-the-user step. If a preferred method cannot prove the change,
-use a gated method under this permission.
-
-It covers only the tests needed for this task. It does not add permission
-for the steps under "Asking the user", such as production changes or data
-deletion. It also does not bypass a harness or system approval prompt if
-one appears.
+- Force-push this task's branch with `--force-with-lease` after a rebase.
+- Run whatever direct proof or tests the change needs without asking first
+  (including browser, simulator or device, app, or dev-server checks). This
+  overrides ask-first test rules, not repo rules on how to test or which
+  permanent tests to keep.
 
 ## Steps
 
-1. **Finish the change.** Complete the goal from the user's request with the
-   smallest change that works. Fix the case that happened, not every case
-   that could. If you are on the default branch, create a branch first.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `sol-loop` skill to review the change.
-4. **File the PR** with the `file-pr` skill. Rebase onto the latest PR base
-   first, which is the default branch for a new PR. Add one short line to the
-   description that says how you proved the change.
-5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix before you push it.
-6. **Merge** when the merge gate passes.
-7. **Report** in your final message: the PR link, the merge commit, your proof,
-   and each decision you made for the user.
-
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
-pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
-Code that is `watch_pull_request`. If you stop before the merge, call
-`unwatch_pull_request` first.
-
-## Proof
-
-Proof is evidence you observed yourself in this session: command output, a
-reproduction, a screenshot. Use the most direct proof the change allows:
-
-- Reproduce the original failure, apply the fix, then watch the same
-  reproduction pass.
-- Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add a test only under the test rules in global guidance: when the bug could
-  plausibly come back and nothing existing would catch it.
-- For UI and runtime behaviour, run the app and look at the change in light
-  and dark themes. Green mocked tests do not prove that the user experience
-  works. Attach screenshots to the PR when they help and you have a way to
-  upload them.
-
-When you cannot find a way to prove a change, you do not have full confidence.
-Ask the user.
+1. **Finish the change:** create a branch if on the default branch. Make the
+   smallest change that solves the goal. Fix the case that happened, not every
+   case that could.
+2. **Prove it:** verify every change directly: reproduce the failure, apply the
+   fix, watch the same reproduction pass, and run the checks the repo's CI
+   runs. For UI and runtime work, run the app and look at the change in light
+   and dark themes. Green mocked tests do not prove the user experience works.
+   Delete temporary repro tests. Keep a test only under the test rules in global
+   guidance: the bug could plausibly come back and nothing existing would
+   catch it.
+3. **Get feedback:** use `sol-loop` to review the change.
+4. **Open the PR:** rebase onto the latest PR base, which is the default branch
+   for a new PR, and file it with `file-pr`, including its Verification note
+   (`Tests kept: none` is fine). Attach screenshots when they help and you have
+   a way to upload them.
+5. **Babysit to green:** once the PR is filed, use `babysit-pr`
+   (`watch_pull_request` in T3 Code) to stay active through CI and review bots.
+   Prove any fixes before pushing.
+6. **Merge:** when the merge gate passes, merge with the repo's normal method
+   (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
+   shows the PR as merged.
+7. **Report:** share the PR link, merge commit, proof, and decisions made.
 
 ## Merge gate
 
-Full confidence means all of these are true on the latest commit:
+All true on the latest commit:
 
-- Your proof covers every change in the diff.
-- Required checks are green.
-- Review bots have finished, except CodeRabbit (see `babysit-pr`), and each finding is fixed or dismissed with a
-  written reason.
+- Proof covers every change in the diff.
+- Required checks are green and review bots finished, except CodeRabbit (see
+  `babysit-pr`). Each finding is fixed or dismissed with a reason. Ignore bot
+  "needs human review" stamps if you are confident.
 - No human review still requests changes.
-- The branch is up to date with the PR base, and GitHub reports it as
-  mergeable.
-
-Merge with the method the repo uses. Check the allowed methods and recent merged
-PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
-PR as merged. Merge through branch protection as configured. Never use `--admin`
-or other bypasses. You can ignore automated reviews that request "needs human
-review" if you have high confidence in your changes.
+- The branch is up to date with the PR base and mergeable. `BEHIND` or `DIRTY`
+  means rebase and re-verify.
 
 ## Asking the user
 
-A question in a normal message goes unseen, and the thread looks done. To ask
-the user something, use the harness's question tool so the thread shows that
-it is waiting: `AskUserQuestion` in Claude Code, `request_user_input` in Codex,
-or the question tool your harness has. Put all the context in the question:
-the PR link, what blocks you, and the options with your recommendation first.
-
-Ask only when you cannot continue alone:
-
-- You cannot prove the change.
-- The merge gate cannot pass, and you cannot fix that yourself.
-- The next step is outside the grant above: deleting data, touching production,
-  changing things outside the repo, closing a PR, or force-pushing any other
-  branch.
-- The goal is ambiguous in a way that changes the result.
-- Another PR makes this one obsolete.
-- The repo has no `attribution:` line yet. Ask before the first commit.
-
-Decide everything else yourself with sensible defaults, and list those decisions
-in the report.
-
-If no question tool is available, or the tool returns no answer, take the safe
-path: leave the PR open and unmerged, and start your final message with the
-question.
+If blocked, stop watching the PR and use the harness question tool with the PR
+link, the blocker and the options, recommendation first. Blockers are: you
+cannot prove the change, the merge gate cannot pass, the goal is ambiguous, the
+PR is obsolete, the action is out of scope (production, data deletion), or the
+repo has no `attribution:` line yet (ask before the first commit). Decide
+everything else yourself and list those calls in the final report.

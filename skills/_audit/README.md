@@ -8,7 +8,7 @@ Do not promote these folders into `skills/` until each one has been reviewed, re
 
 - `mattpocock/` comes from `mattpocock/skills`, refreshed to `5863806dd4e15c63174bee4e7515a4256792ecfa` (2026-11-12).
 - `pstack/` comes from `cursor/plugins` at `e1cc03121a0e71129a4fb730d7c5528a0a3e43c8` (2026-11-16), under its `pstack/` plugin. Only `LICENSE` remains here, for the promoted skills.
-- `tstack/` comes from `t3dotgg/tstack` at `7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd` (2026-10-24), with its `skills/` folders flattened into `tstack/`. Checked against `11e37a74d0a6868c121cd0910ab2b3bd9873b92a` (2026-11-11) on 2026-11-17: the `council` changes are merged, and `full-stop`'s looser trigger was declined so a closing "full stop" used as emphasis doesn't start PR work. `catch-up` was taken from `b4260d82` on 2026-12-17.
+- `tstack/` comes from `t3dotgg/tstack` at `7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd` (2026-10-24), with its `skills/` folders flattened into `tstack/`. Checked against `11e37a74d0a6868c121cd0910ab2b3bd9873b92a` (2026-11-11) on 2026-11-17: the `council` changes are merged, and `full-stop`'s looser trigger was declined so a closing "full stop" used as emphasis doesn't start PR work. `catch-up` was taken from `b4260d82` on 2026-12-17, and the other skills were synced to it the same day. The local edits stay: model picks, attribution gating, en-GB, test rules and CodeRabbit handling. `full-send` and `full-stop` keep their `sol-loop` and `file-pr` steps, which upstream's simplification dropped while its README still lists them.
 - All three sources are MIT-licensed. Their licence texts stay here for the promoted skills.
 
 ## Review status

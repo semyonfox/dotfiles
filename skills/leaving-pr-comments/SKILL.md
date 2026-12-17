@@ -19,9 +19,11 @@ note callout:
 Actual comment starts here.
 ```
 
-Use the verified public name of the model that wrote the comment, and the
-user's name or GitHub login. `<app>` follows the global attribution rule.
-The model is required, never guessed.
+Use the human-readable name of the model that wrote the comment, as the
+harness, runtime info or model catalog reports it, and the user's name or
+GitHub login. Treat a harness-reported model as public even when it is newer
+than your training cutoff or unfamiliar. `<app>` follows the global attribution
+rule. The model is required, never guessed or swapped for another model's name.
 
 Before posting, check the entire comment, including quoted text and
 attachments, for secrets and private details.

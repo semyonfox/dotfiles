@@ -40,11 +40,18 @@ Keep the description under 1000 characters, image links excluded. Leave out
 anything a reviewer can read from the diff: file lists, test inventories,
 step-by-step narration.
 
-Only when the repo has `attribution: on`, end the description with the public model name and harness
-that made the changes, for example `Created with <model> in <harness>.` Include
-subagent models that wrote part of the change. Use the model name the harness
-reports. If model identity is unavailable, name the harness without guessing a
-model. Otherwise leave out any model or harness line.
+Include a brief Verification section stating how you proved the change: repro
+command output, a temporary test run before cleanup, a scenario run, or
+before/after captures. When no permanent test cleared the repo's bar, write
+`Tests kept: none` and show the proof instead.
+
+Only when the repo has `attribution: on`, end the description with the model
+name and harness that made the changes, for example
+`Created with <model> in <harness>.` Include subagent models that wrote part of
+the change. Use the human-readable model name the harness, runtime info or
+model catalog reports, not a raw slug. Treat it as public even when it is newer
+than your training cutoff or unfamiliar, and never substitute another model's
+name. Otherwise leave out any model or harness line.
 
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.

@@ -32,9 +32,9 @@ Lead with the agreed approach, then why it won and what each member added.
 
 Before the first round, fix known issues and outstanding PR comments and run the relevant checks, so members review the change you'd actually ship. Skip fixes to code the user wants thrown away.
 
-1. Brief each member with the diff command, the intent, what's out of scope and the checks you ran. Ask for findings with file and line, and a score out of 10.
-2. Verify each finding yourself as soon as its member reports, while the others still run. Don't edit files a member is still reviewing. Make the changes you agree with, then send the new diff for a fresh round. A full review pass is one round. If the user marks a member as non-blocking, don't wait for it. Treat a late result as feedback and give it no score.
-3. Continue until all three are satisfied. Fight scope creep: repeated reviews grow a change one cheap fix at a time, so decline nits and out-of-scope asks with a reason.
+1. Brief each member with the diff command, the intent, what's out of scope and the checks you ran. Ask for findings with file and line, and a score out of 10. Tell them to flag low-value or redundant tests, and not to deduct points for missing permanent tests on narrow fixes or UI polish when proof is provided.
+2. Verify each finding yourself as soon as its member reports, while the others still run, but don't edit files until every member has finished the round. Then make the changes you agree with, then send the new diff for a fresh round. A full review pass is one round. If the user marks a member as non-blocking, don't wait for it. Treat a late result as feedback and give it no score.
+3. Continue until all three are satisfied, or all hit `N/10` when the user says `council N`. Fight scope creep: repeated reviews grow a change one cheap fix at a time, so decline nits and out-of-scope asks with a reason, and never add tests or helpers just to chase a higher score. If the change starts to grow meaningfully from review fixes, stop and check with the user.
 
 Report the rounds and scores in your reply. If a member gives no score, write `no score` and don't invent one:
 
