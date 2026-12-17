@@ -385,7 +385,8 @@ update() {
     fi
 
     # always look for firmware, only flash it with --firmware because it lands on
-    # the next reboot. fwupdmgr exits 2 when there is nothing to do
+    # the next reboot. activation runs either way, the image is already written and
+    # it only resets the device. fwupdmgr exits 2 when there is nothing to do
     _maint_step $((++step)) "$total" 'firmware (fwupd)'
     if command -v fwupdmgr &>/dev/null; then
         fwupdmgr refresh
@@ -396,10 +397,12 @@ update() {
         command -v jq &>/dev/null && pending=$(fwupdmgr get-devices --json 2>/dev/null |
             jq -r '.Devices[] | select(.Flags | index("needs-activation")) | .DeviceId')
         if [[ -n $pending ]]; then
-            if (( firmware )); then
+            printf 'activating staged firmware in 5s, docks will reset, ctrl-c to skip\n'
+            # the subshell takes the ctrl-c so the rest of update keeps going
+            if ( trap 'exit 1' INT; sleep 5 ); then
                 fwupdmgr activate ${=pending} || _update_failed 'firmware activation'
             else
-                notes+=("Firmware: activation pending, run update --firmware")
+                notes+=("Firmware: activation skipped, run fwupdmgr activate")
             fi
         fi
         if (( firmware )); then
