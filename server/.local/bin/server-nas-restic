@@ -118,6 +118,7 @@ set +e
   --exclude="$HOME/server-stacks/data/matrix/postgres" \
   --exclude="$HOME/server-stacks/data/temporal/postgresql" \
   --exclude="$HOME/server-stacks/data/resolve/postgres*" \
+  --exclude="$HOME/server-stacks/data/quad-staging/postgres" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/http" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/auth" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/auth_provider.homeassistant" \
