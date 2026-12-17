@@ -54,6 +54,12 @@ export EDITOR='nvim'
 export VISUAL='nvim'
 export OLLAMA_NUM_CTX=16384   # 16k context window for Ollama models
 export CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1  # sessions started with this on only resume with it on
+# antigravity (agy) usage events to alloy on this machine, then loki (job=agents). no prompts in them
+export ANTIGRAVITY_OTEL_ENABLED=true
+export ANTIGRAVITY_OTEL_LOGS_EXPORTER=otlp
+export ANTIGRAVITY_OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4328
+export ANTIGRAVITY_OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+export ANTIGRAVITY_OTEL_EXPORTER_OTLP_INSECURE=true
 
 # ======================================================================
 # HISTORY CONFIGURATION
