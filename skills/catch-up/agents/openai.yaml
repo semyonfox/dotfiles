@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Drop or revive an old thread and summarise it"
+  default_prompt: "Use $catch-up to check whether this thread's work is still needed, then clean it up or rebase it and tell me where it stands."
