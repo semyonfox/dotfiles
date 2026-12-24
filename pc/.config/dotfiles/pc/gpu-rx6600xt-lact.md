@@ -19,16 +19,16 @@ Configured boot-time GPU profile:
 - Dotfiles copy: `pc/.config/dotfiles/pc/gpu/apply-gpu-profile.sh`
 - Intended power cap: `162000000` uW (`162W`, effectively the remembered `163W` class)
 - Intended DPM state: `high`
-- Intended voltage offset: `vo 20`
+- Voltage offset: `vo -75` (tested 2026-12-23: same speed as 0 mV, 19 W less). Also set in `/etc/lact/config.yaml`, because LACT reapplies its own config after the service runs
 - Commit command: `echo c > pp_od_clk_voltage`
-- Frequency tuning: not configured yet
+- Frequency tuning: none. Memory at 1100 MHz passed a 10 minute benchmark but flickered badly on the desktop, 1150 crashed the PC (2026-12-23)
 
 The actual apply script is:
 
 ```bash
 echo high > "$gpu/power_dpm_force_performance_level"
 echo 162000000 > "$hwmon/power1_cap"
-echo "vo 20" > "$gpu/pp_od_clk_voltage"
+echo "vo -75" > "$gpu/pp_od_clk_voltage"
 echo c > "$gpu/pp_od_clk_voltage"
 ```
 
@@ -49,7 +49,7 @@ Current runtime state seen on 2026-07-01:
 - `gpu-performance-oc.service`: enabled, ran successfully at boot
 - Reported power limit: `135W`
 - Reported configurable range: `126W` to `135W`
-- Intended configured target: `162W` / `vo 20`
+- Intended configured target: `162W` / `vo -75`
 
 Important:
 
@@ -65,7 +65,7 @@ Why the runtime currently shows only `135W`:
 - The boot service exits successfully without applying anything if `pp_od_clk_voltage` never appears.
 - From the live driver/LACT point of view, `135W` is currently the maximum configurable power cap.
 
-Likely next step to restore the `162W` / `vo 20` profile:
+Likely next step to restore the `162W` / `vo -75` profile:
 
 ```text
 amdgpu.ppfeaturemask=0xffffffff

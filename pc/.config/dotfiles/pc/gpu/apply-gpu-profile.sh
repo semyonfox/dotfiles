@@ -2,7 +2,7 @@
 set -euo pipefail
 
 target_power_uw="${GPU_POWER_CAP_UW:-162000000}"
-target_voltage_offset="${GPU_VOLTAGE_OFFSET:-20}"
+target_voltage_offset="${GPU_VOLTAGE_OFFSET:--75}"
 target_pci_id="${GPU_PCI_ID:-1002:73ff}"
 
 log() {
