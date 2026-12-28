@@ -9,15 +9,16 @@ metadata:
 # Catch Up
 
 Get the user back into an old thread with as little reading as possible, or
-clear it out if the work is no longer needed.
+triage it out of the way.
 
 "Catch up" authorises closing this thread's own PRs and issues, rebasing with
-`--force-with-lease`, cleaning up resources this thread started, and settling
-it on Drop. It does not authorise merging, or closing anyone else's PR. A
-comment on a teammate's PR is drafted and posted only after the user approves
-the exact text. Follow `leaving-pr-comments` for every GitHub comment.
+`--force-with-lease`, cleaning up resources this thread started, snoozing, and
+settling on Drop or Settle. It does not authorise merging, or closing anyone
+else's PR. A comment on a teammate's PR is drafted and posted only after the
+user approves the exact text. Follow `leaving-pr-comments` for every GitHub
+comment.
 
-## 1. Is the work still needed
+## 1. Pick the outcome
 
 Fetch `origin` and check live GitHub and the current default branch:
 
@@ -25,10 +26,24 @@ Fetch `origin` and check live GitHub and the current default branch:
 - Does the problem still exist on the default branch, or was it fixed, removed
   or made obsolete by newer architecture?
 - Is a teammate further along, with a merged fix or a more complete open PR?
-- Is it still worth the user's attention?
+- Is it waiting on a manual user action, or only partly done and better picked
+  up later?
 
-Choose **DROP** only when the evidence is clear. A borderline call is
-**CONTINUE**.
+Pick one of six outcomes (borderline Drop calls default to **CONTINUE**):
+
+- **DROP:** obsolete or superseded; close own PRs/issues, clean up, settle.
+- **SETTLE:** already done or merged; post a short receipt and settle.
+- **SETTLE + TODO:** thread can close, but a follow-up belongs in the user's
+  canonical task manager (per global instructions). File the todo with the T3
+  thread ID and link for resume context, then settle. If the task manager
+  dedupes on reference URL, either combine into one todo per thread or use a
+  unique reference per todo.
+- **SNOOZE:** partly done work to pick up later (do not settle). Snooze with a
+  short resume note; default to next Monday at 09:00 unless the user gives a
+  time.
+- **WAIT:** blocked on a manual user action (e.g. a store upload or approval).
+  Leave unsettled and state the one action needed.
+- **CONTINUE:** still active; modernise and explain.
 
 ## 2A. DROP: close, clean up, settle
 
