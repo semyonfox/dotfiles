@@ -11,4 +11,6 @@ full-send, full-stop, takeover, catch-up, sol-loop, modernise, file-pr, leaving-
 
 blast-radius, typescript-best-practices and correct are adapted from poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), MIT licensed. The licence text is in `_audit/pstack/LICENSE`.
 
+design-principles, project-goals and empirical-research follow poteto's [post](https://x.com/poteto/status/2137630422595231887) about three elemental skills for letting agents decide more on their own. Her versions aren't public, so these are my own take on the idea, with a decision eval added.
+
 better-typography and frontend-design read a UX wiki from `~/brain/ux/wiki` first. That's my private notes repo and it isn't published, so for anyone else those pointers won't work. Both skills still carry their own short rules and fall back to them when the wiki isn't there.
