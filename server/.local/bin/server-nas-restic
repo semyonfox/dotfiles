@@ -132,12 +132,14 @@ rc=$?
 set -e
 cat "$errors" >&2
 # a file deleted between restic listing it and reading it (sqlite -wal/-shm, temp files) isn't
-# missing data, so a run whose only errors are those still counts as complete
-unreadable=$(grep '^error:' "$errors" | grep -cv 'no such file or directory$' || true)
-vanished=$(grep '^error:' "$errors" | grep -c 'no such file or directory$' || true)
+# missing data, so a run whose only errors are those still counts as complete.
+# same for t3 scratch files that tests lock on purpose and leave behind
+harmless="no such file or directory\$|^error: open $HOME/\.t3/scratch/.*: permission denied\$"
+unreadable=$(grep '^error:' "$errors" | grep -Ecv "$harmless" || true)
+skipped=$(grep '^error:' "$errors" | grep -Ec "$harmless" || true)
 rm -f "$errors"
-if [ "$rc" -eq 3 ] && [ "$unreadable" -eq 0 ] && [ "$vanished" -gt 0 ]; then
-  echo "restic: $vanished file(s) vanished mid-backup, treating the snapshot as complete" >&2
+if [ "$rc" -eq 3 ] && [ "$unreadable" -eq 0 ] && [ "$skipped" -gt 0 ]; then
+  echo "restic: $skipped file(s) vanished mid-backup or were locked in t3 scratch, treating the snapshot as complete" >&2
   rc=0
 fi
 if [ "$rc" -eq 3 ]; then echo "restic backup incomplete: some source files could not be read; skipping retention" >&2; exit "$rc"
