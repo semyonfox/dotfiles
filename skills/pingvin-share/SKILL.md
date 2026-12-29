@@ -16,10 +16,12 @@ the link is public and to share it carefully.
    package ID, version, and signing identity before replacing an existing share;
    a filename or an old download is not proof of a new build.
 2. On `server`, use `python3 /home/semyon/server-stacks/fileshare/publish-file.py --expires-days N FILE`.
-   For a new version, add `--replace-share ID` to keep its link. Find app
-   share IDs in `fileshare/README.md`; only create a new share when needed or
-   asked. Transfer the file to `server` first if needed. `--dry-run` prints the
-   URLs without publishing.
+   A new version of a file must replace the file on its existing share link.
+   Always use `--replace-share ID` so the user can re-download from that link.
+   Create a new share only for a file that has never been shared before. Find
+   app share IDs in `fileshare/README.md`. If the existing share ID is unknown,
+   find it or ask before publishing. Transfer the file to `server` first if
+   needed. `--dry-run` prints the URLs without publishing.
 3. The command prints JSON with `sha256`, `share_url` and `download_url`. For a
    build, download `download_url` and compare its checksum with the verified
    original. If the new build cannot be produced or verified, leave the current
