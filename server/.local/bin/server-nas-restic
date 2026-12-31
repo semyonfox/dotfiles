@@ -89,11 +89,33 @@ for s in "${sources[@]}"; do
 done
 [[ ${#existing[@]} -gt 0 ]] || { echo "no source paths found" >&2; exit 1; }
 
+# keep the work, not the database copies, builds or saved browser sessions beside it
+share="$HOME/.local/share"
+shopt -s globstar nullglob
+for f in \
+  "$share"/phase2-pages/**/*.{md,html,css,js,mjs,cjs,sh,py,kt,patch,png,jpg,webp,svg,woff2,mp4,webm} \
+  "$share"/{sites-deploy,traein-release-2}/{,*/}*.{md,html,sh,py,sql,mjs,cjs,patch,sha256,png,jpg} \
+  "$share"/sites-deploy/*/shots/*.png \
+  "$share"/{session-correctness-20261229,session-skip-20261229}/*.{md,html,py,sh,sql} \
+  "$share"/{blackfox-release-handover-20261231,blackfox-release-paused-20261230}/*.{md,patch,mjs} \
+  "$share"/{traein-chat-fixes,swim-release-20261230,ci-pipelines-20261226}/*.{md,html,patch,cjs,png} \
+  "$share"/{sites-phase2/shots,stevedore-page-shots,stevedore-site/shots,checks-traein/shots}/*.png \
+  "$share"/{branchroom-reviews,swimcareer-review,oghma-review}/*/*.{md,html,png,patch}; do
+  case "${f,,}" in
+    */node_modules/*|*/build/*|*/builds/*|*/dist/*|*/target/*|*/venv/*|*/cargo-target/*) continue ;;
+    */browsers/*|*/private/*|*profile*|*cookie*|*login*|*sign-in*|*auth*|*credential*) continue ;;
+    *secret*|*password*|*token*|*key-*|*.env*) continue ;;
+  esac
+  [[ -f "$f" && ! -L "$f" ]] && printf '%s\0' "$f"
+done > "$stage/agent-work.files"
+shopt -u globstar nullglob
+
 # exit 3 means some files could not be read (live files changing, permissions);
 # the partial snapshot is kept, but retention must wait for a complete backup
 errors="$stage.errors"
 set +e
 "$RESTIC" backup --quiet --host "$host" --tag "$TAG" \
+  --files-from-raw="$stage/agent-work.files" --exclude="$stage/agent-work.files" \
   --exclude='**/node_modules' \
   --exclude='**/.venv' --exclude='**/venv' --exclude='**/.venv-*' \
   --exclude='**/__pycache__' \
@@ -119,6 +141,8 @@ set +e
   --exclude="$HOME/server-stacks/data/temporal/postgresql" \
   --exclude="$HOME/server-stacks/data/resolve/postgres*" \
   --exclude="$HOME/server-stacks/data/quad-staging/postgres" \
+  --exclude="$HOME/server-stacks/data/quad-staging/computers" \
+  --exclude="$HOME/.local/share/quad-lead/sentry/private" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/http" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/auth" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/auth_provider.homeassistant" \
