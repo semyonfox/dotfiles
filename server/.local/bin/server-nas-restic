@@ -142,6 +142,7 @@ set +e
   --exclude="$HOME/server-stacks/data/resolve/postgres*" \
   --exclude="$HOME/server-stacks/data/quad-staging/postgres" \
   --exclude="$HOME/server-stacks/data/quad-staging/computers" \
+  --exclude="$HOME/server-stacks/data/quad-staging/sentry" \
   --exclude="$HOME/.local/share/quad-lead/sentry/private" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/http" \
   --exclude="$HOME/server-stacks/data/homeassistant/config/.storage/auth" \
