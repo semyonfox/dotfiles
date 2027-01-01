@@ -12,7 +12,7 @@ SCRIPT = Path(os.environ.get("SERVER_NAS_RESTIC", Path(__file__).resolve().paren
 
 
 def source_block(source: str) -> str:
-    start = source.index("unreadable=$(grep '^error:'")
+    start = source.index('harmless="')
     final_line = "  --keep-daily 14 --keep-weekly 8 --keep-monthly 12 --keep-yearly 3"
     end = source.index(final_line, start) + len(final_line)
     return source[start:end]
@@ -42,7 +42,7 @@ class BackupControlFlowTests(unittest.TestCase):
                 capture_output=True,
                 text=True,
                 check=False,
-                env={"PATH": "/usr/bin:/bin", "CALLS_FILE": str(calls)},
+                env={"PATH": "/usr/bin:/bin", "HOME": temp_dir, "CALLS_FILE": str(calls)},
                 cwd=temp_dir,
             )
             return result, calls.read_text() if calls.exists() else ""
